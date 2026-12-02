@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+
 const MoleculeTab = ({ data, smiles, isSimpleMode }) => {
   const viewerRef = useRef(null);
   const viewerInstance = useRef(null);
@@ -154,7 +156,7 @@ const MoleculeTab = ({ data, smiles, isSimpleMode }) => {
         <motion.div variants={item} className="glass-card">
           <h3>2D Topographic Map</h3>
           <div style={{ background: 'rgba(0,0,0,0.15)', padding: '1rem', borderRadius: 'var(--radius)', display: 'flex', justifyContent: 'center', border: '1px solid var(--border)' }}>
-            <img src={`http://localhost:8000/api/image/${encodeURIComponent(smiles)}`} alt="2D Molecule" style={{ width: '100%', maxWidth: '350px', borderRadius: '4px', filter: 'invert(1) hue-rotate(180deg) brightness(1.5)' }} />
+            <img src={`${API_URL}/image/${encodeURIComponent(smiles)}`} alt="2D Molecule" style={{ width: '100%', maxWidth: '350px', borderRadius: '4px', filter: 'invert(1) hue-rotate(180deg) brightness(1.5)' }} />
           </div>
         </motion.div>
       </div>

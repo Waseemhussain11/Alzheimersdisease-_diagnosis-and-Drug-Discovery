@@ -4,6 +4,8 @@ import ReactPlotly from 'react-plotly.js';
 const Plot = ReactPlotly.default || ReactPlotly;
 import { Microscope, Search, FlaskConical, Box, Activity, GitCompare, Zap } from 'lucide-react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+
 const MolecularView = ({ lastResult, smiles, onSearchMolecule }) => {
   const viewerRef = useRef(null);
   const viewerInstance = useRef(null);
@@ -246,7 +248,7 @@ const MolecularView = ({ lastResult, smiles, onSearchMolecule }) => {
             <motion.div variants={item} className="glass-card" style={{ padding: '1.25rem' }}>
               <h3 style={{ margin: '0 0 0.75rem', fontSize: '1rem' }}>2D Topographic Map</h3>
               <div style={{ background: 'rgba(0,0,0,0.2)', padding: '1rem', borderRadius: '8px', display: 'flex', justifyContent: 'center', border: '1px solid var(--border)', marginBottom: '1rem' }}>
-                <img src={`http://localhost:8000/api/image/${encodeURIComponent(currentSmiles)}`} alt="2D Molecule" 
+                <img src={`${API_URL}/image/${encodeURIComponent(currentSmiles)}`} alt="2D Molecule" 
                   style={{ width: '100%', maxWidth: '300px', borderRadius: '4px', filter: 'invert(1) hue-rotate(180deg) brightness(1.5)' }} />
               </div>
               {hasResult && (

@@ -16,7 +16,7 @@ import ResearchView from './components/ResearchView';
 import LandingPage from './components/LandingPage';
 import DiagnosisView from './components/DiagnosisView';
 
-const API_URL = 'http://localhost:8000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 
 const PRESETS = [
   { name: "Aspirin (Inactive Control)", smiles: "CC(=O)Oc1ccccc1C(=O)O" },
@@ -188,7 +188,7 @@ function TopNavbar({ isSimpleMode, setIsSimpleMode, theme, setTheme, goToHome, s
           >
             <div style={{
               width: '18px', height: '18px', borderRadius: '50%', background: '#fff',
-              position: 'absolute', top: '3px', left: theme === 'dark' ? '3px' : '25px', 
+              position: 'absolute', top: '3px', left: theme === 'dark' ? '3px' : '25px',
               transition: 'left 0.3s cubic-bezier(0.4, 0.0, 0.2, 1)',
               display: 'flex', alignItems: 'center', justifyContent: 'center'
             }}>
@@ -787,7 +787,7 @@ function MainContent() {
       const res = await axios.post(`${API_URL}/predict`, { smiles });
       const resultData = { ...res.data, smiles, id: Date.now() };
       setResult(resultData);
-      
+
       const historyEntry = {
         ...res.data,
         smiles,
@@ -1025,30 +1025,30 @@ function MainContent() {
                   <button className={`tab-btn ${activeTab === 'results' ? 'active' : ''}`} onClick={() => setActiveTab('results')}>
                     <Activity size={16} style={{ marginRight: 6 }} /> Consensus
                   </button>
-                  
-                  <button 
-                    className={`tab-btn ${activeTab === 'molecule' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`} 
+
+                  <button
+                    className={`tab-btn ${activeTab === 'molecule' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`}
                     onClick={() => !isSimpleMode && setActiveTab('molecule')}
                     title={isSimpleMode ? "Expert Mode Only" : ""}
                   >
                     <Beaker size={16} style={{ marginRight: 6 }} /> Molecular
                   </button>
-                  <button 
-                    className={`tab-btn ${activeTab === 'quantum' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`} 
+                  <button
+                    className={`tab-btn ${activeTab === 'quantum' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`}
                     onClick={() => !isSimpleMode && setActiveTab('quantum')}
                     title={isSimpleMode ? "Expert Mode Only" : ""}
                   >
                     <Cpu size={16} style={{ marginRight: 6 }} /> Ensemble
                   </button>
-                  <button 
-                    className={`tab-btn ${activeTab === 'technical' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`} 
+                  <button
+                    className={`tab-btn ${activeTab === 'technical' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`}
                     onClick={() => !isSimpleMode && setActiveTab('technical')}
                     title={isSimpleMode ? "Expert Mode Only" : ""}
                   >
                     <BarChart2 size={16} style={{ marginRight: 6 }} /> Diagnostics
                   </button>
-                  <button 
-                    className={`tab-btn ${activeTab === 'compare' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`} 
+                  <button
+                    className={`tab-btn ${activeTab === 'compare' ? 'active' : ''} ${isSimpleMode ? 'disabled-tab' : ''}`}
                     onClick={() => !isSimpleMode && setActiveTab('compare')}
                     title={isSimpleMode ? "Expert Mode Only" : ""}
                   >

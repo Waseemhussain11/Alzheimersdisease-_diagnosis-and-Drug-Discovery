@@ -18,7 +18,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 
-const DIAGNOSIS_API_URL = 'http://localhost:8001';
+const DIAGNOSIS_API_URL = import.meta.env.VITE_DIAGNOSIS_API_URL || 'http://localhost:8001';;
 
 const STAGE_CONFIG = {
   'Non Demented': {
@@ -61,11 +61,11 @@ const createDemoScanBlob = (patternType) => {
   canvas.width = 176;
   canvas.height = 176;
   const ctx = canvas.getContext('2d');
-  
+
   // Background brain-like oval
   ctx.fillStyle = '#05070f';
   ctx.fillRect(0, 0, 176, 176);
-  
+
   // Outer cranium
   ctx.fillStyle = '#1c2438';
   ctx.beginPath();
@@ -200,7 +200,7 @@ export default function DiagnosisView() {
 
   return (
     <div className="diagnosis-container" style={{ maxWidth: '1240px', margin: '0 auto', paddingBottom: '3rem' }}>
-      
+
       {/* ===== HEADER ===== */}
       <div className="section-header" style={{ marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
@@ -278,7 +278,7 @@ export default function DiagnosisView() {
 
       {/* ===== MAIN GRID: UPLOAD & PREVIEW / CONTROLS ===== */}
       <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '1.5rem', marginBottom: '1.75rem' }}>
-        
+
         {/* LEFT CARD: DROPZONE & SAMPLE SCANS */}
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -689,8 +689,8 @@ export default function DiagnosisView() {
                           activeVizTab === 'overlay'
                             ? result.gradcam.overlay_base64
                             : activeVizTab === 'heatmap'
-                            ? result.gradcam.heatmap_base64
-                            : result.gradcam.original_base64
+                              ? result.gradcam.heatmap_base64
+                              : result.gradcam.original_base64
                         }
                         alt="Grad-CAM Visualization"
                         style={{
