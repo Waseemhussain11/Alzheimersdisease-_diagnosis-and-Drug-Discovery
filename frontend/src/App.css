@@ -2826,6 +2826,7 @@
 }
 
 .suggestion-text {
+  pointer-events: auto;
   color: var(--text-muted);
   font-weight: 400;
   background: rgba(15, 23, 42, 0.4);
