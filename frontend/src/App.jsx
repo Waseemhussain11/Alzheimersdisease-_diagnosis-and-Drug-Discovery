@@ -929,11 +929,38 @@ function MainContent() {
                       onFocus={() => setShowDropdown(true)}
                     />
                     <div className="ai-indicator">
-                      {isResolving && <span className="resolving-text">RenQ is thinking...</span>}
-                      {suggestedSmiles && !isResolving && (
-                        <span className="suggestion-text">
-                          AI Suggests: <span className="ghost-smiles">{suggestedSmiles}</span> <span className="tab-badge">TAB</span>
+                      {isResolving && (
+                        <span className="resolving-text">
+                          RenQ is thinking...
                         </span>
+                      )}
+
+                      {suggestedSmiles && !isResolving && (
+                        <button
+                          type="button"
+                          className="suggestion-text"
+                          onClick={() => {
+                            setSmiles(suggestedSmiles);
+                            setSearchQuery(suggestedSmiles);
+                            setSuggestedSmiles('');
+                          }}
+                          style={{
+                            cursor: 'pointer',
+                            touchAction: 'manipulation',
+                            textAlign: 'left',
+                            maxWidth: '100%',
+                            background: 'transparent',
+                            border: 'none',
+                            padding: 0,
+                            color: 'inherit',
+                            font: 'inherit',
+                          }}
+                          aria-label="Use the suggested SMILES"
+                        >
+                          AI Suggests:{' '}
+                          <span className="ghost-smiles">{suggestedSmiles}</span>{' '}
+                          <span className="tab-badge">TAP TO FILL</span>
+                        </button>
                       )}
                     </div>
                     <button className="initiator-btn" onClick={handlePredict} disabled={loading}>
