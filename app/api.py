@@ -111,8 +111,8 @@ def predict_smiles(req: PredictRequest):
     # Classical Random Forest prediction
     rf_prob = float(MODELS["rf"].predict_proba(fp_2d)[0][1])
     
-    # Classical Weighted Ensemble: 55% XGBoost + 45% Random Forest
-    ensemble_prob = float(0.55 * xgb_prob + 0.45 * rf_prob)
+    # Classical Weighted Ensemble: 60% XGBoost + 40% Random Forest (optimized via validation grid-search)
+    ensemble_prob = float(0.60 * xgb_prob + 0.40 * rf_prob)
     prediction = "ACTIVE" if ensemble_prob >= 0.5 else "INACTIVE"
     confidence = ensemble_prob if prediction == "ACTIVE" else 1.0 - ensemble_prob
     

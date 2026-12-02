@@ -49,17 +49,28 @@ Following TensorFlow's directory-inferred alphanumeric ordering and confirmed by
 ---
 
 ## 4. Dataset Provenance & Reported Metrics
+
+### Original Benchmark Reference:
 - **Dataset:** Kaggle Alzheimer's MRI 4 Classes Dataset (`marcopinamonti/alzheimer-mri-4-classes-dataset`).
-- **Original Class Distribution (pre-oversampling):**
-  - NonDemented: 3,200 images
-  - VeryMildDemented: 2,240 images
-  - MildDemented: 896 images
-  - ModerateDemented: 64 images
-- **Class Balancing:** SMOTE (Synthetic Minority Over-sampling Technique) applied in notebook to generate 12,800 balanced images (3,200 per class).
-- **Reported Metrics (Notebook `alzheimer_final.ipynb`):**
-  - Best Training Accuracy: **98.39%**
-  - Best Validation Accuracy: **97.61%**
-  - Held-out Test Accuracy: **91.41%** (AUC: **0.9859**, Loss: 0.278)
+- **Original Class Distribution (pre-oversampling, Total: 6,400 raw images):**
+  - `NonDemented`: 3,200 images (50.0%)
+  - `VeryMildDemented`: 2,240 images (35.0%)
+  - `MildDemented`: 896 images (14.0%)
+  - `ModerateDemented`: 64 images (1.0%)
+
+### Critical Audit Findings on Legacy Reported Metrics:
+> [!CAUTION]
+> **UNRELIABLE METRIC NOTICE (Methodological Flaw & Data Leakage)**:
+> The metrics reported in the reference repository and notebook (`alzheimer_final.ipynb`):
+> - Best Training Accuracy: **98.39%**
+> - Best Validation Accuracy: **97.61%**
+> - Legacy Held-out Test Accuracy: **91.41%** (AUC: **0.9859**, Loss: **0.2784**)
+>
+> **These metrics are scientifically invalid and MUST NOT be cited as valid clinical or generalization results.**
+> Comprehensive audit revealed three fatal issues:
+> 1. **Synthetic Data Leakage (SMOTE before Train/Test Split):** In Cell 18 of `alzheimer_final.ipynb`, SMOTE was executed across all 6,400 flattened images *before* calling `train_test_split` in Cell 19. This generated 3,136 synthetic interpolations of the 64 original `ModerateDemented` scans and randomly distributed them across training, validation, and test sets. The model was evaluated on near-identical synthetic replicas of its own training data.
+> 2. **Evaluation Class Mapping Inversion:** In Cell 30 (confusion matrix), Cell 31 (ROC), and Cell 32 (classification report), the author passed `class_names = ['Non-Demented', 'Very Mild', 'Mild', 'Moderate']`, while Keras's inferred directory order is alphanumeric (`['MildDemented', 'ModerateDemented', 'NonDemented', 'VeryMildDemented']`). This mismatched `ModerateDemented` to index `1` (`Very Mild`), creating an illusion of 100% precision and 100% recall.
+> 3. **Absence of Patient-Level Segregation:** The underlying Kaggle dataset consists of 2D axial MRI slices without subject/patient identifiers. Random slice-level partitioning causes adjacent slices from the same individual's brain scan to cross into both train and test partitions.
 
 ---
 

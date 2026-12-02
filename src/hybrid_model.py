@@ -17,10 +17,11 @@ def load_all_models():
     return xgb_model, rf_model
 
 
-def classical_ensemble_predict(xgb_model, rf_model, X_test, y_test=None, weights=(0.55, 0.45)):
+def classical_ensemble_predict(xgb_model, rf_model, X_test, y_test=None, weights=(0.60, 0.40)):
     """
     Ensemble prediction combining classical XGBoost and Random Forest models
     on 1024-bit Morgan Fingerprints.
+    Default weights (0.60, 0.40) determined via out-of-scaffold validation grid search.
     """
     print("\n" + "=" * 50)
     print("Running Classical Ensemble Prediction...")
