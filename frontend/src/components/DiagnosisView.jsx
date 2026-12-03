@@ -18,7 +18,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 
-const DIAGNOSIS_API_URL = import.meta.env.VITE_DIAGNOSIS_API_URL || 'http://localhost:8001';;
+const DIAGNOSIS_API_URL = import.meta.env.VITE_DIAGNOSIS_API_URL || 'https://diagnosis-6dxl.onrender.com';
 
 const STAGE_CONFIG = {
   'Non Demented': {
@@ -182,7 +182,7 @@ export default function DiagnosisView() {
       if (err.response) {
         setError(err.response.data?.detail || `Diagnosis error (${err.response.status}): ${err.response.statusText}`);
       } else if (err.request) {
-        setError(`Unable to connect to Diagnosis Backend at ${DIAGNOSIS_API_URL}. Please confirm the service is running on port 8001.`);
+        setError(`Unable to connect to Diagnosis Backend at ${DIAGNOSIS_API_URL}. Please check whether the deployed service is available.`);
       } else {
         setError(`Diagnostic request failed: ${err.message}`);
       }
@@ -246,7 +246,7 @@ export default function DiagnosisView() {
               border: '1px solid rgba(6, 182, 212, 0.25)',
               color: 'var(--cyan)'
             }}>
-              PORT 8001
+              RENDER API
             </span>
           </div>
         </div>
